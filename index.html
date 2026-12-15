@@ -205,9 +205,36 @@ body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(
 #rot{position:fixed;inset:0;z-index:999;background:#0a1018;color:#e9eef4;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--f-jp)}
 #rot[hidden]{display:none!important}
 .rotbox{display:flex;flex-direction:column;gap:10px;align-items:center;padding:24px}
-.rotbox b{font-size:20px}.rotbox span{font-size:13px;color:var(--mute)}
+.rotbox b{font-size:20px}.rotbox span{font-size:13px;color:var(--mute)}.rotbox small{font-size:10.5px;color:var(--mute);opacity:.8;margin-top:4px}
 .rotico{font-size:64px;animation:rotp 1.6s ease-in-out infinite}
 @keyframes rotp{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+/* 低い画面（スマホ横持ち）: 設定などの通常メニューを小さく */
+@media (max-height:520px){
+  #menu:not(.phone) .sheet{max-height:calc(100% - 10px);padding-top:8px;padding-bottom:8px}
+  #menu:not(.phone) .mtt b{font-size:15px}
+  #menu:not(.phone) .mtt span{font-size:10.5px;margin-top:1px}
+  #menu:not(.phone) #mx{min-height:30px;font-size:12px;padding:0 10px}
+  #menu:not(.phone) .cash{margin:4px 0 0;font-size:12px}
+  #menu:not(.phone) .row{padding:5px 0}
+  #menu:not(.phone) .row .l b{font-size:12.5px}
+  #menu:not(.phone) .row .l small{font-size:10.5px;line-height:1.3}
+  #menu:not(.phone) .mb{min-height:30px;font-size:12px;padding:0 10px}
+  #menu:not(.phone) .sec{margin:6px 0 0;font-size:10.5px}
+  #menu:not(.phone) .txt{padding:5px 0;font-size:12px}
+}
+/* 低い画面（スマホ横持ち）: タイトル画面を小さく */
+@media (max-height:520px){
+  #title .card{width:min(400px,100%);padding:8px 16px 10px}
+  #title .card h1.logo{padding:5px 10px 4px;border-radius:7px;box-shadow:0 0 0 2px #0b0f15,0 0 0 3px #ffb41f}
+  #title .card h1.logo img{width:104px}
+  #title .card .who{margin:4px 0 0;font-size:9.5px}
+  #title .card p.sub{display:none}
+  #title .keys{margin:6px 0 6px;font-size:9.5px;grid-template-columns:1fr 1fr;column-gap:14px}
+  #title .keys li{padding:2px 0}
+  #title .keys b{font-size:10px}
+  #title .big{font-size:12px;padding:5px 16px;min-height:30px;letter-spacing:.08em}
+  #title .big.alt{margin-left:6px}
+}
 /* スマホを横向きに持ったとき: スマホ画面を横長にして、アプリ一覧を1画面に収める */
 @media (max-height:520px) and (orientation:landscape){
   #menu.phone .sheet{width:min(760px,calc(100% - 16px));border-width:5px;border-radius:24px}
@@ -292,7 +319,7 @@ body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(
   </div>
 </div>
 
-<div id="rot" hidden><div class="rotbox"><div class="rotico">📱</div><b>スマホを横向きにしてください</b><span>このゲームは横持ち専用です</span></div></div>
+<div id="rot" hidden><div class="rotbox"><div class="rotico">📱</div><b>スマホを横向きにしてください</b><span>このゲームは横持ち専用です</span><small>スマホの画面方向ロック機能をオフにしてください。</small></div></div>
 <div id="fade"><div id="fadeTxt"></div></div>
 <div id="say" hidden></div>
 <div id="hbeat" hidden></div>
@@ -644,7 +671,7 @@ const GUNS={
   akimbo:{name:'二丁拳銃',price:15000,ammo:100,dmg:15,cool:.075,spread:.06,spd:900,life:.55,snd:'shot',n:1,dual:true,desc:'撃つというより、殴るような武器だ。',stat:'低威力 / 中飛距離 / 高レート',mod:{price:1000000,name:'洗礼',desc:'キリスト教の洗礼を受け、弾数が無限になる',inf:true}},
   nardi:{name:'ナーディAK',price:1000000,ammo:300,dmg:90,cool:.12,spread:.02,spd:1300,life:.8,snd:'smg',n:1,ck:true,noShop:true,desc:'国家転覆を狙え。',stat:'超高威力 / 高飛距離 / 中レート / 車を一撃で破壊',mod:{price:3000000,name:'麻原の加護',desc:'この銃を使っている間、体力が自動回復する',regen:true}},
   bat:{name:'野球バット',melee:true,bat:true,noShop:true,ammo:1,stat:'近接 / 5回殴ると人を殺せる / 車にもダメージ',desc:'Amazonで買った野球バット。'},
-  camera:{name:'デジタルカメラ',melee:true,camera:true,noShop:true,harmless:true,ammo:1,stat:'攻撃ボタンでシャッターを切る / ミッション7用',desc:'Amazonで買ったデジタルカメラ。'},
+  camera:{name:'デジタルカメラ',melee:true,camera:true,noShop:true,harmless:true,ammo:1,stat:'攻撃ボタンでシャッターを切る（撮影は5回まで）',desc:'Amazonで買ったコンパクトデジタルカメラ。'},
   chihaya:{name:'チハヤリボルバー',price:100000,ammo:6,dmg:75,cool:.9,spread:.015,spd:1100,life:.6,snd:'shot',n:1,kick:300,noShop:true,desc:'ちはやが自作したリボルバー。',stat:'高威力 / 中飛距離 / 低レート / 反動あり'},
   stun:{name:'スタンガン',melee:true,noShop:true,desc:'ミッション3だけで手に入る近接武器。殴った相手を数秒間感電させる。同じ相手に3回連続で当てると黒焦げになる。',stat:'近接 / 感電'}
 };
@@ -708,7 +735,7 @@ const ITEM={
   bandaid:{name:'Amazon限定バンドエイド救急キット',glyph:'救',col:'#e8c9a0',desc:'HPを60回復する。',heal:60},
   redbull:{name:'Redbullエナジードリンク',glyph:'R',col:'#2b4a9c',desc:'HPをじわじわ回復する。（5時間、1時間につき5）',regen:5},
   bat:{name:'野球バット',glyph:'棒',col:'#b88a52',desc:'近接武器。5回殴ると人を殺せる。車にもダメージを与えられる。',weapon:'bat'},
-  camera:{name:'デジタルカメラ',glyph:'撮',col:'#4a4f58',desc:'ミッション7で使う。武器と同じ扱い。装備して攻撃ボタンを押すと、向いている方向に向かってシャッターを切る。',weapon:'camera'},
+  camera:{name:'デジタルカメラ',glyph:'撮',col:'#4a4f58',desc:'1,200万画素の高精細センサーを搭載したコンパクトデジタルカメラ。暗い場所でもくっきり写り、ポケットに入る軽量ボディで持ち歩きやすい。装備して攻撃ボタンを押すと、向いている方向にシャッターを切る。撮影できるのは5回まで。',weapon:'camera'},
   nico:{name:'ニコパフ',glyph:'雲',col:'#a897e6',desc:'使うと手配度を全て消す。'},
   burner:{name:'飛ばし携帯',glyph:'携',col:'#5d7490',desc:'使うと裏の依頼を1つだけ出せる。使うと壊れる。'},
   textbook:{name:'教科書',glyph:'本',col:'#e8d8a8',desc:'食堂に忘れられていた教科書。裏にLINEのIDが書いてある。',quest:true},
@@ -4439,6 +4466,25 @@ function render(){
 
 /* ---------- touch controls ---------- */
 const stick={active:false,id:null,ox:0,oy:0,ax:0,ay:0,R:56};
+/* スマホ設定（この端末に保存） */
+const SET={fixStick:false};
+try{const s=JSON.parse(localStorage.getItem('katos_gta_settings')||'{}');SET.fixStick=!!s.fixStick}catch(e){}
+const saveSet=()=>{try{localStorage.setItem('katos_gta_settings',JSON.stringify(SET))}catch(e){}};
+let PLAYT=0;/* プレイ時間（秒） */
+const fmtPT=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),z=n=>String(n).padStart(2,'0');return h+'時間'+z(m)+'分'+z(s%60)+'秒'};
+function settingsMenu(){openMenu(m=>{
+  m.title('設定');m.sub('スマホ専用の設定');
+  m.sec('表示・操作');
+  const fsOK=document.fullscreenEnabled!==false;
+  m.row('全画面表示',fsOK?(isFS()?'いま: 全画面':'いま: 通常'):'この端末（ブラウザ）では使えません',fsOK?[{t:isFS()?'全画面をやめる':'全画面にする',fn:()=>{toggleFS();setTimeout(()=>{if(menuFn)renderMenu()},500)}}]:[]);
+  m.row('左スティックの固定','いま: '+(SET.fixStick?'固定する（左下の決まった位置）':'固定しない（触った場所に出る）'),[{t:SET.fixStick?'固定をやめる':'固定する',fn:()=>{SET.fixStick=!SET.fixStick;saveSet();stick.active=false;stick.ax=stick.ay=0}}]);
+  m.sec('記録');
+  m.row('現在のプレイ時間','<b>'+fmtPT(PLAYT)+'</b>',[]);
+  const ms=['m1','m2','m3','m4','m5','m6','m7'],mc=ms.filter(k=>MS[k]===9).length;
+  m.row('ミッションの達成率','<b>'+Math.round(mc/ms.length*100)+'%</b> ('+mc+' / '+ms.length+')',[]);
+  const cc=COLS.filter(c=>COL[c.id]).length;
+  m.row('コレクションの達成率','<b>'+Math.round(cc/COLS.length*100)+'%</b> ('+cc+' / '+COLS.length+')',[]);
+})}
 const ptr=new Map();
 let HUDTOP=60;
 function layout(){
@@ -4459,7 +4505,7 @@ function press(k,down){
   else if(k==='act')doAction();
   else if(k==='weap'){if(!P.car)cycleWeapon()}
   else if(k==='menu'){if(P.hp>0)statusMenu()}
-  else if(k==='fs')toggleFS();
+  else if(k==='fs'){if(state==='play'&&P.hp>0)settingsMenu()}
 }
 /* 全画面切替（Chrome向け）。失敗したら案内を出す */
 const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
@@ -4487,6 +4533,15 @@ cv.addEventListener('pointerdown',e=>{
     const b=L[k];
     if(hyp(p.x-b.x,p.y-b.y)<=b.r+8){ptr.set(e.pointerId,{k});press(k,true);try{cv.setPointerCapture(e.pointerId)}catch(_){};return}
   }
+  if(SET.fixStick){
+    const fx=L.m+L.u*1.9,fy=VH-L.m-L.u*1.9;
+    if(!stick.active&&hyp(p.x-fx,p.y-fy)<=stick.R*1.7){
+      stick.active=true;stick.id=e.pointerId;stick.ox=fx;stick.oy=fy;
+      stick.ax=clamp((p.x-fx)/stick.R,-1,1);stick.ay=clamp((p.y-fy)/stick.R,-1,1);
+      try{cv.setPointerCapture(e.pointerId)}catch(_){}
+    }
+    return;
+  }
   if(p.x<VW*.6&&!stick.active){
     stick.active=true;stick.id=e.pointerId;stick.ox=p.x;stick.oy=p.y;stick.ax=stick.ay=0;
     try{cv.setPointerCapture(e.pointerId)}catch(_){}
@@ -4496,7 +4551,7 @@ cv.addEventListener('pointermove',e=>{
   const pm=ptPos(e);mouse.x=pm.x;mouse.y=pm.y;if(e.pointerType==='mouse')mouse.active=true;
   if(!stick.active||e.pointerId!==stick.id)return;
   const p=ptPos(e);let dx=p.x-stick.ox,dy=p.y-stick.oy;const d=hyp(dx,dy);
-  if(d>stick.R){stick.ox+=dx/d*(d-stick.R);stick.oy+=dy/d*(d-stick.R);dx=p.x-stick.ox;dy=p.y-stick.oy}
+  if(d>stick.R&&!SET.fixStick){stick.ox+=dx/d*(d-stick.R);stick.oy+=dy/d*(d-stick.R);dx=p.x-stick.ox;dy=p.y-stick.oy}
   stick.ax=clamp(dx/stick.R,-1,1);stick.ay=clamp(dy/stick.R,-1,1);
 });
 function release(e){
@@ -4585,16 +4640,20 @@ function drawHUD(){
   if(MOBILE){
     const mb_=L.menu;mb_.y=pad0+mb_.r+2;
     ctx.fillStyle='rgba(10,16,24,.7)';ctx.beginPath();ctx.arc(mb_.x,mb_.y,mb_.r,0,6.3);ctx.fill();ctx.strokeStyle='rgba(233,238,244,.5)';ctx.lineWidth=2;ctx.stroke();
-    ctx.fillStyle='#fff';ctx.fillRect(mb_.x-8,mb_.y-7,16,2.4);ctx.fillRect(mb_.x-8,mb_.y-1,16,2.4);ctx.fillRect(mb_.x-8,mb_.y+5,16,2.4);
-    if(document.fullscreenEnabled!==false){
+    {/* スマホ型アイコン */
+      const x=mb_.x-7.5,y=mb_.y-12,w=15,h=24;
+      ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.fillStyle='rgba(255,255,255,.18)';
+      ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,3.5);else ctx.rect(x,y,w,h);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#fff';ctx.fillRect(mb_.x-2.5,y+2.6,5,1.4);
+      ctx.beginPath();ctx.arc(mb_.x,y+h-3.6,1.3,0,6.3);ctx.fill();
+    }
+    {/* 設定（歯車）ボタン */
       const f=L.fs;ctx.fillStyle='rgba(10,16,24,.7)';ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.3);ctx.fill();ctx.strokeStyle='rgba(233,238,244,.5)';ctx.lineWidth=2;ctx.stroke();
-      ctx.strokeStyle='#fff';ctx.lineWidth=2.2;ctx.lineCap='round';
-      const d=isFS()?-1:1,s=7;/* 全画面中は矢印を内向きに */
-      for(const [sx,sy] of [[-1,-1],[1,-1],[-1,1],[1,1]]){
-        const cx=f.x+sx*s,cy=f.y+sy*s,e=d>0?4.5:-4.5;
-        ctx.beginPath();ctx.moveTo(cx-sx*e,cy);ctx.lineTo(cx,cy);ctx.lineTo(cx,cy-sy*e);ctx.stroke();
-      }
-      ctx.lineCap='butt';
+      ctx.save();ctx.translate(f.x,f.y);ctx.fillStyle='#fff';
+      for(let i=0;i<8;i++){ctx.rotate(Math.PI/4);ctx.fillRect(-2.2,-10.5,4.4,5)}
+      ctx.beginPath();ctx.arc(0,0,7.6,0,6.3);ctx.fill();
+      ctx.fillStyle='#232b34';ctx.beginPath();ctx.arc(0,0,3.2,0,6.3);ctx.fill();
+      ctx.restore();
     }
   }
   // toasts
@@ -4611,7 +4670,7 @@ function drawHUD(){
   // controls
   if(MOBILE){
   const sx=stick.active?stick.ox:L.m+L.u*1.9,sy=stick.active?stick.oy:VH-L.m-L.u*1.9;
-  ctx.globalAlpha=stick.active?.9:.4;
+  ctx.globalAlpha=stick.active?.9:(SET.fixStick?.6:.4);
   ctx.fillStyle='rgba(10,16,24,.5)';ctx.beginPath();ctx.arc(sx,sy,stick.R,0,6.3);ctx.fill();
   ctx.strokeStyle='rgba(233,238,244,.6)';ctx.lineWidth=2;ctx.stroke();
   ctx.fillStyle='rgba(255,255,255,.75)';ctx.beginPath();ctx.arc(sx+stick.ax*stick.R*.75,sy+stick.ay*stick.R*.75,stick.R*.45,0,6.3);ctx.fill();
@@ -4666,7 +4725,7 @@ function saveBlock(){
 }
 function snapshot(){
   const p={};for(const k of PSAVE)p[k]=P[k];
-  const x={v:1,at:Date.now(),P:p,VAULT,heat,GT:{hour:GT.hour,day:GT.day,hi:GT.hi},MS,LINE,MAIL,mailSeq,BANK,CRED,COL,APPX,NAMPA,GAL,SHELF,STU,QS,HAYASHI,DLR,LAW,STOCK,YM,MK,LOST,MERC,DEAL,CHEAT:{kvan:CHEAT.kvan,spd2:!!CHEAT.spd2},pokerDead:M6.pokerDead,
+  const x={v:1,at:Date.now(),pt:Math.floor(PLAYT),P:p,VAULT,heat,GT:{hour:GT.hour,day:GT.day,hi:GT.hi},MS,LINE,MAIL,mailSeq,BANK,CRED,COL,APPX,NAMPA,GAL,SHELF,STU,QS,HAYASHI,DLR,LAW,STOCK,YM,MK,LOST,MERC,DEAL,CHEAT:{kvan:CHEAT.kvan,spd2:!!CHEAT.spd2},pokerDead:M6.pokerDead,
     pickups:pickups.filter(k=>k.kind==='lost'||k.id==='joker')};
   return JSON.stringify(x);
 }
@@ -4688,7 +4747,7 @@ function loadGame(slot){
     if(P.drugs.lsd===undefined)P.drugs.lsd=0;
     P.car=null;P.vx=P.vy=0;P.invul=2;P.bustT=0;P.act=null;P.god=false;P.nowanted=false;P.spd1=false;
     heat=d.heat||0;lastCrime=0;
-    Object.assign(GT,d.GT);
+    Object.assign(GT,d.GT);PLAYT=d.pt||0;
     restoreInto(MS,d.MS);restoreInto(LINE,d.LINE);restoreInto(MAIL,d.MAIL);mailSeq=d.mailSeq;
     restoreInto(BANK,d.BANK);restoreInto(CRED,d.CRED);restoreInto(COL,d.COL);restoreInto(APPX,d.APPX);
     restoreInto(NAMPA,d.NAMPA);restoreInto(GAL,d.GAL);restoreInto(SHELF,d.SHELF);if(d.VAULT){restoreInto(VAULT,d.VAULT);if(VAULT.drugs.lsd===undefined)VAULT.drugs.lsd=0}else{VAULT.inv.length=0;VAULT.drugs={asa:0,coke:0,meth:0,lsd:0}}
@@ -4761,8 +4820,10 @@ function rotCheck(){
 function lockLandscape(){try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(_){}}
 addEventListener('resize',rotCheck);addEventListener('orientationchange',rotCheck);
 function frame(now){
-  const dt=Math.min(.05,(now-last)/1000);last=now;
-  if(!menuFn&&state!=='clear'&&!document.hidden&&!rotCheck()){update(dt);updateCam(dt)}
+  const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;
+  const rotBad=rotCheck();
+  if(state==='play'&&!document.hidden&&!rotBad)PLAYT+=Math.min(1,Math.max(0,raw));
+  if(!menuFn&&state!=='clear'&&!document.hidden&&!rotBad){update(dt);updateCam(dt)}
   if(state==='title'){cam.x=P.x+Math.sin(time*.15)*80;cam.y=P.y+Math.cos(time*.12)*50}
   render();
   requestAnimationFrame(frame);
@@ -4770,7 +4831,7 @@ function frame(now){
 resize();
 cv.style.cursor=MOBILE?'default':'crosshair';
 document.getElementById('keys').innerHTML=(MOBILE?[
-  ['左スティック','移動・運転'],['右下ボタン','撃つ / アクション / ダッシュ・ブレーキ / 武器'],['☰','持ち物・状態']
+  ['左スティック','移動・運転'],['右下ボタン','撃つ / アクション / ダッシュ・ブレーキ / 武器'],['スマホ型ボタン','KATO\'S PHONE（持ち物・状態）'],['歯車ボタン','設定（全画面・スティック固定・記録）']
 ]:[
   ['WASD','移動・運転'],['マウス','狙う / クリックで撃つ・殴る'],['E','話す・車に乗り降り'],['Shift / Space','ダッシュ / ハンドブレーキ'],['Q','武器切替'],['Tab / I','スマホ(持ち物)']
 ]).map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('');
