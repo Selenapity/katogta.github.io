@@ -4818,10 +4818,19 @@ function rotCheck(){
   return bad;
 }
 function lockLandscape(){try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(_){}}
-addEventListener('resize',rotCheck);addEventListener('orientationchange',rotCheck);
+addEventListener('resize',rotCheck);addEventListener('orientationchange',()=>{rotCheck();for(const d of [50,250,600,1200])setTimeout(()=>{resize();rotCheck()},d)});
+/* 画面の向きや大きさが変わったとき、描画サイズを必ず合わせ直す（iPhoneで引き伸ばされるのを防ぐ） */
+try{new ResizeObserver(()=>resize()).observe(cv)}catch(e){}
+try{if(window.visualViewport)visualViewport.addEventListener('resize',()=>resize())}catch(e){}
+let sizeChk=0;
+function sizeCheck(){
+  if(++sizeChk%20)return;
+  const r=cv.getBoundingClientRect();
+  if(Math.abs(r.width-VW)>1.5&&r.width>=280||Math.abs(r.height-VH)>1.5&&r.height>=240)resize();
+}
 function frame(now){
   const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;
-  const rotBad=rotCheck();
+  const rotBad=rotCheck();sizeCheck();
   if(state==='play'&&!document.hidden&&!rotBad)PLAYT+=Math.min(1,Math.max(0,raw));
   if(!menuFn&&state!=='clear'&&!document.hidden&&!rotBad){update(dt);updateCam(dt)}
   if(state==='title'){cam.x=P.x+Math.sin(time*.15)*80;cam.y=P.y+Math.cos(time*.12)*50}
